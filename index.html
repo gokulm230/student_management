@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Management Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+  <h2>Login</h2>
+  <select id="role">
+    <option value="admin">Admin</option>
+    <option value="student">Student</option>
+  </select>
+  <input type="text" id="username" placeholder="Enter Name">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- APP -->
+<div class="container hidden" id="libraryApp">
+
+  <h2>📘 Library Management Portal</h2>
+
+  <!-- ================= ADMIN ONLY SECTION ================= -->
+
+  <!-- DASHBOARD -->
+  <div class="admin-only hidden" id="dashboard">
+    <div class="cards">
+      <div class="card">Total Books<br><span id="totalBooks">0</span></div>
+      <div class="card">Issued Books<br><span id="issuedBooks">0</span></div>
+      <div class="card">Students<br><span id="totalStudents">0</span></div>
+      <div class="card">Overdue<br><span id="overdueCount">0</span></div>
+    </div>
+  </div>
+
+  <!-- SEARCH (Admin only – students don’t need global search) -->
+  <input type="text" id="search" class="admin-only hidden"
+         placeholder="Search books..." onkeyup="renderBooks()">
+
+  <!-- ADD BOOK -->
+  <div class="admin-only hidden" id="adminPanel">
+    <input type="text" id="bookName" placeholder="Book Name">
+    <input type="text" id="authorName" placeholder="Author">
+    <button onclick="addBook()">Add Book</button>
+  </div>
+
+  <!-- BOOK TABLE (ADMIN VIEW) -->
+  <table class="admin-only hidden">
+    <thead>
+      <tr>
+        <th>Book</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Issued To</th>
+        <th>Due Date</th>
+        <th>Fine</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="bookList"></tbody>
+  </table>
+
+  <!-- STUDENT MANAGEMENT -->
+  <div class="admin-only hidden" id="studentPanel">
+    <h3>🎓 Student Management</h3>
+    <input type="text" id="studentName" placeholder="Student Name">
+    <input type="text" id="studentId" placeholder="Student ID">
+    <button onclick="addStudent()">Add Student</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>ID</th>
+          <th>Issued Books</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="studentList"></tbody>
+    </table>
+  </div>
+
+  <!-- OVERDUE -->
+  <div class="admin-only hidden">
+    <h3>⏰ Overdue List</h3>
+    <ul id="overdueList"></ul>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="admin-only hidden">
+    <button onclick="exportBooks()">Export Books CSV</button>
+    <button onclick="exportStudents()">Export Students CSV</button>
+  </div>
+
+  <!-- ================= STUDENT ONLY SECTION ================= -->
+
+  <!-- BOOK TABLE (STUDENT VIEW) -->
+  <table class="student-only hidden">
+    <thead>
+      <tr>
+        <th>Book</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Due Date</th>
+        <th>Fine</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="studentBookList"></tbody>
+  </table>
+
+  <!-- LOGOUT -->
+  <button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
